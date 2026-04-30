@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios HTML & CSS — Treino Prático</title>
+  <style>
+    /* ═══════════════════════════════════════════════
+       INTERFACE DO CADERNO DE EXERCÍCIOS
+    ═══════════════════════════════════════════════ */
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --azul:    #427AB5;
+      --azul2:   #406AAF;
+      --dourado: #F7DD7D;
+      --creme:   #FFE8BE;
+      --verde:   #2a9d5c;
+      --vermelho:#c0392b;
+      --fundo:   #f0f4f9;
+      --card:    #ffffff;
+      --borda:   #dde3ef;
+      --texto:   #1e2530;
+      --sub:     #5a6478;
+      --mono:    'Fira Code', monospace;
+      --sans:    'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--fundo);
+      color: var(--texto);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── TOPO ── */
+    .topo {
+      background: linear-gradient(135deg, var(--azul2) 0%, var(--azul) 100%);
+      color: #fff;
+      padding: 36px 40px;
+      border-bottom: 4px solid var(--dourado);
+    }
+    .topo h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .topo p  { opacity: .85; font-size: 14px; }
+
+    .paleta-header {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .cor-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .cor-circulo {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.4);
+    }
+
+    /* ── NAVEGAÇÃO DOS EXERCÍCIOS ── */
+    .nav-ex {
+      background: var(--card);
+      border-bottom: 1px solid var(--borda);
+      padding: 14px 40px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .nav-ex a {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--borda);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--sub);
+      transition: all .2s;
+    }
+    .nav-ex a:hover { border-color: var(--azul); color: var(--azul); }
+
+    /* ── WRAPPER ── */
+    .wrapper { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+
+    /* ── CARD DE EXERCÍCIO ── */
+    .exercicio {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--borda);
+      margin-bottom: 40px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+
+    .ex-header {
+      background: var(--azul2);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ex-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dourado);
+      color: var(--azul2);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ex-header h2 { font-size: 17px; font-weight: 700; }
+    .ex-header p  { font-size: 13px; opacity: .85; margin-top: 2px; }
+
+    .ex-body { padding: 28px; }
+
+    /* ── BLOCOS INTERNOS ── */
+    .bloco { margin-bottom: 24px; }
+    .bloco:last-child { margin-bottom: 0; }
+
+    .bloco-titulo {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bloco-titulo.objetivo { color: var(--azul); }
+    .bloco-titulo.dica     { color: var(--verde); }
+    .bloco-titulo.paleta   { color: #8b5cf6; }
+    .bloco-titulo.codigo   { color: var(--sub); }
+    .bloco-titulo.gabarito { color: var(--vermelho); }
+
+    .bloco-titulo::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .texto-bloco {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.7;
+      background: var(--fundo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--borda);
+    }
+    .texto-bloco.dica-box {
+      border-left-color: var(--verde);
+      background: #f0faf4;
+    }
+    .texto-bloco strong { color: var(--texto); }
+    .texto-bloco code {
+      font-family: var(--mono);
+      background: rgba(66,122,181,.1);
+      color: var(--azul2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* ── PALETA DE CORES ── */
+    .paleta-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .paleta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .paleta-quadrado {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,.1);
+    }
+    .paleta-hex {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sub);
+    }
+    .paleta-nome {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--texto);
+    }
+
+    /* ── CÓDIGO ── */
+    .code-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2d3a4f;
+    }
+    .code-label {
+      background: #1a2232;
+      color: #7a8aab;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 8px 16px;
+      border-bottom: 1px solid #2d3a4f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-copiar {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background .2s;
+    }
+    .btn-copiar:hover { background: rgba(255,255,255,.2); }
+
+    pre {
+      background: #1e2b3c;
+      color: #c9d8f0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.8;
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    /* Syntax highlight */
+    .t  { color: #f97583; }  /* tag */
+    .at { color: #ffab70; }  /* atributo */
+    .vl { color: #85e89d; }  /* valor string */
+    .kw { color: #79b8ff; }  /* propriedade CSS */
+    .vc { color: #85e89d; }  /* valor CSS */
+    .cm { color: #5a7091; font-style: italic; }  /* comentário */
+    .tb { color: #b392f0; }  /* TODO / completar */
+
+    /* ── TAREFA TODO ── */
+    .tarefa {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+    .tarefa-titulo {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+    .tarefa ul { padding-left: 18px; }
+    .tarefa li {
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+    .tarefa li code {
+      font-family: var(--mono);
+      background: rgba(245,158,11,.15);
+      color: #92400e;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    /* ── GABARITO COLAPSÁVEL ── */
+    details {
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    summary {
+      background: var(--fundo);
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--vermelho);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: '▶';
+      font-size: 10px;
+      transition: transform .2s;
+    }
+    details[open] summary::before { transform: rotate(90deg); }
+    details[open] summary { border-bottom: 1px solid var(--borda); }
+
+    /* ── SEPARADOR ── */
+    .sep {
+      height: 1px;
+      background: var(--borda);
+      margin: 24px 0;
+    }
+
+    /* ── RODAPÉ ── */
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      color: var(--sub);
+      border-top: 1px solid var(--borda);
+      background: var(--card);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPO -->
+<div class="topo">
+  <h1>📚 Caderno de Exercícios — HTML & CSS</h1>
+  <p>8 exercícios progressivos com código base e gabarito. Tema: Hotel Paraíso.</p>
+  <div class="paleta-header">
+    <div class="cor-chip"><div class="cor-circulo" style="background:#427AB5"></div>#427AB5 — Azul</div>
+    <div class="cor-chip"><div class="cor-circulo" style="background:#406AAF"></div>#406AAF — Azul Escuro</div>
+    <div class="cor-chip"><div class="cor-circulo" style="background:#F7DD7D"></div>#F7DD7D — Dourado</div>
+    <div class="cor-chip"><div class="cor-circulo" style="background:#FFE8BE"></div>#FFE8BE — Creme</div>
+    <div class="cor-chip"><div class="cor-circulo" style="background:#ffffff;border-color:rgba(255,255,255,.6)"></div>#FFFFFF — Branco</div>
+    <div class="cor-chip"><div class="cor-circulo" style="background:#1e2530"></div>#1E2530 — Escuro</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-ex">
+  <a href="#ex1">Ex 1 · Flexbox Header</a>
+  <a href="#ex2">Ex 2 · Grid Galeria</a>
+  <a href="#ex3">Ex 3 · Imagens CSS</a>
+  <a href="#ex4">Ex 4 · Formulário</a>
+  <a href="#ex5">Ex 5 · Menu Hover</a>
+  <a href="#ex6">Ex 6 · Hero Banner</a>
+  <a href="#ex7">Ex 7 · Cards Responsivos</a>
+  <a href="#ex8">Ex 8 · Página Completa</a>
+</nav>
+
+<div class="wrapper">
+
+<!-- ══════════════════════════════════════
+     EXERCÍCIO 1 — FLEXBOX HEADER
+══════════════════════════════════════ -->
+<div class="exercicio" id="ex1">
+  <div class="ex-header">
+    <div class="ex-num">1</div>
+    <div>
+      <h2>Flexbox no Header — Logo e Menu</h2>
+      <p>Aplicar display:flex para posicionar elementos lado a lado</p>
+    </div>
+  </div>
+  <div class="ex-body">
+
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">
+        Criar um <strong>header</strong> com a logo posicionada à <strong>esquerda</strong> e o menu de navegação à <strong>direita</strong>, usando <code>display: flex</code> e <code>justify-content: space-between</code> no elemento <code>nav</code>.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo dica">Dica Principal</div>
+      <div class="texto-bloco dica-box">
+        O <code>display: flex</code> vai no <strong>pai</strong> (<code>nav</code>), não nos filhos. O <code>justify-content: space-between</code> empurra o primeiro filho para a esquerda e o último para a direita automaticamente. O <code>align-items: center</code> alinha verticalmente ao centro.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo paleta">Paleta para este exercício</div>
+      <div class="paleta-grid">
+        <div class="paleta-item">
+          <div class="paleta-quadrado" style="background:#427AB5"></div>
+          <div class="paleta-hex">#427AB5</div>
+          <div class="paleta-nome">fundo nav</div>
+        </div>
+        <div class="paleta-item">
+          <div class="paleta-quadrado" style="background:#F7DD7D"></div>
+          <div class="paleta-hex">#F7DD7D</div>
+          <div class="paleta-nome">hover menu</div>
+        </div>
+        <div class="paleta-item">
+          <div class="paleta-quadrado" style="background:#ffffff;border:1px solid #dde3ef"></div>
+          <div class="paleta-hex">#FFFFFF</div>
+          <div class="paleta-nome">links</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base — Complete as partes marcadas com ✏️</div>
+      <div class="code-wrap">
+        <div class="code-label">
+          <span>exercicio-01.html</span>
+          <button class="btn-copiar" onclick="copiar(this,'code-ex1')">copiar</button>
+        </div>
+        <pre id="code-ex1"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="at">lang=</span><span class="vl">"pt-br"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="at">charset=</span><span class="vl">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>Ex 1 — Flexbox Header<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;style&gt;</span>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    <span class="cm">/* ✏️ TAREFA 1: Configure o nav com flexbox */</span>
+    nav {
+      background: <span class="vc">#427AB5</span>;
+      padding: <span class="vc">0 30px</span>;
+      <span class="tb">/* adicione: display, justify-content e align-items */</span>
+    }
+
+    <span class="cm">/* ✏️ TAREFA 2: Estilize a logo */</span>
+    .logo {
+      color: <span class="vc">#F7DD7D</span>;
+      font-size: <span class="vc">22px</span>;
+      font-weight: <span class="vc">700</span>;
+      <span class="tb">/* adicione: text-decoration: none */</span>
+    }
+
+    <span class="cm">/* ✏️ TAREFA 3: Transforme a ul em menu horizontal */</span>
+    nav ul {
+      list-style: <span class="vc">none</span>;
+      <span class="tb">/* adicione: display e gap */</span>
+    }
+
+    <span class="cm">/* ✏️ TAREFA 4: Estilize os links */</span>
+    nav a {
+      display: <span class="vc">block</span>;
+      padding: <span class="vc">20px 16px</span>;
+      text-decoration: <span class="vc">none</span>;
+      color: <span class="vc">#ffffff</span>;
+      font-weight: <span class="vc">600</span>;
+      font-size: <span class="vc">14px</span>;
+      <span class="tb">/* adicione: transition para hover suave */</span>
+    }
+
+    <span class="cm">/* ✏️ TAREFA 5: Crie o efeito hover */</span>
+    nav a:hover {
+      <span class="tb">/* mude a cor de fundo para #406AAF e a cor do texto para #F7DD7D */</span>
+    }
+
+  <span class="t">&lt;/style&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+
+  <span class="t">&lt;header&gt;</span>
+    <span class="t">&lt;nav&gt;</span>
+      <span class="cm">&lt;!-- Logo à ESQUERDA --&gt;</span>
+      <span class="t">&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span> <span class="at">class=</span><span class="vl">"logo"</span><span class="t">&gt;</span>🏖️ Hotel Paraíso<span class="t">&lt;/a&gt;</span>
+
+      <span class="cm">&lt;!-- Menu à DIREITA --&gt;</span>
+      <span class="t">&lt;ul&gt;</span>
+        <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Quartos<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Reservas<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="t">&lt;/ul&gt;</span>
+    <span class="t">&lt;/nav&gt;</span>
+  <span class="t">&lt;/header&gt;</span>
+
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+      </div>
+
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ O que você precisa completar</div>
+        <ul>
+          <li>No <code>nav</code>: adicione <code>display: flex</code>, <code>justify-content: space-between</code> e <code>align-items: center</code></li>
+          <li>Na <code>.logo</code>: adicione <code>text-decoration: none</code></li>
+          <li>Na <code>nav ul</code>: adicione <code>display: flex</code> e <code>gap: 4px</code></li>
+          <li>Na <code>nav a</code>: adicione <code>transition: background-color 0.3s ease, color 0.3s ease</code></li>
+          <li>Em <code>nav a:hover</code>: defina <code>background-color: #406AAF</code> e <code>color: #F7DD7D</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="bloco">
+      <div class="bloco-titulo gabarito">Gabarito — Clique para revelar</div>
+      <details>
+        <summary>👁️ Ver gabarito comentado</summary>
+        <pre><span class="kw">nav</span> {
+  background: <span class="vc">#427AB5</span>;
+  padding: <span class="vc">0 30px</span>;
+  display: <span class="vc">flex</span>;                    <span class="cm">/* ativa o flexbox no nav */</span>
+  justify-content: <span class="vc">space-between</span>;  <span class="cm">/* logo ← esq | menu → dir */</span>
+  align-items: <span class="vc">center</span>;             <span class="cm">/* alinha verticalmente */</span>
+}
+
+<span class="kw">.logo</span> {
+  color: <span class="vc">#F7DD7D</span>;
+  font-size: <span class="vc">22px</span>;
+  font-weight: <span class="vc">700</span>;
+  text-decoration: <span class="vc">none</span>;           <span class="cm">/* remove sublinhado do link */</span>
+}
+
+<span class="kw">nav ul</span> {
+  list-style: <span class="vc">none</span>;
+  display: <span class="vc">flex</span>;                    <span class="cm">/* itens do menu em linha */</span>
+  gap: <span class="vc">4px</span>;                         <span class="cm">/* espaço entre os itens */</span>
+}
+
+<span class="kw">nav a</span> {
+  display: <span class="vc">block</span>;
+  padding: <span class="vc">20px 16px</span>;
+  text-decoration: <span class="vc">none</span>;
+  color: <span class="vc">#ffffff</span>;
+  font-weight: <span class="vc">600</span>;
+  font-size: <span class="vc">14px</span>;
+  transition: <span class="vc">background-color 0.3s ease, color 0.3s ease</span>;
+}
+
+<span class="kw">nav a:hover</span> {
+  background-color: <span class="vc">#406AAF</span>;       <span class="cm">/* fundo escurece no hover */</span>
+  color: <span class="vc">#F7DD7D</span>;                   <span class="cm">/* texto fica dourado */</span>
+}</pre>
+      </details>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EXERCÍCIO 2 — GRID GALERIA
+══════════════════════════════════════ -->
+<div class="exercicio" id="ex2">
+  <div class="ex-header">
+    <div class="ex-num">2</div>
+    <div>
+      <h2>Grid CSS — Galeria de Imagens</h2>
+      <p>Organizar imagens em grade com a primeira em destaque</p>
+    </div>
+  </div>
+  <div class="ex-body">
+
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">
+        Criar uma <strong>galeria de 6 imagens</strong> em 3 colunas, onde a <strong>primeira imagem ocupa a linha inteira</strong> (destaque) usando <code>grid-column: span 3</code>.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo dica">Dica Principal</div>
+      <div class="texto-bloco dica-box">
+        <code>display: grid</code> vai no <strong>container pai</strong>. O <code>grid-template-columns: 1fr 1fr 1fr</code> cria 3 colunas iguais. Para fazer a primeira imagem ocupar tudo: <code>grid-column: span 3</code> no <strong>filho</strong>. O <code>gap</code> controla o espaço entre as células.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base — Complete as partes marcadas com ✏️</div>
+      <div class="code-wrap">
+        <div class="code-label">
+          <span>exercicio-02.html</span>
+          <button class="btn-copiar" onclick="copiar(this,'code-ex2')">copiar</button>
+        </div>
+        <pre id="code-ex2"><span class="t">&lt;style&gt;</span>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: <span class="vc">#FFE8BE</span>; padding: <span class="vc">30px</span>; }
+
+  <span class="cm">/* ✏️ TAREFA 1: Configure o grid */</span>
+  .galeria {
+    <span class="tb">/* adicione: display, grid-template-columns (3 colunas iguais) e gap */</span>
+  }
+
+  <span class="cm">/* ✏️ TAREFA 2: Faça a 1ª imagem ocupar a linha inteira */</span>
+  .galeria .destaque {
+    <span class="tb">/* adicione: grid-column: span 3 */</span>
+  }
+
+  <span class="cm">/* ✏️ TAREFA 3: Estilize todas as imagens */</span>
+  .galeria img {
+    width: <span class="vc">100%</span>;
+    height: <span class="vc">200px</span>;
+    <span class="tb">/* adicione: object-fit, border-radius e display: block */</span>
+  }
+
+  <span class="cm">/* BÔNUS: Efeito hover nas imagens */</span>
+  .galeria .card {
+    border-radius: <span class="vc">12px</span>;
+    overflow: <span class="vc">hidden</span>;        <span class="cm">/* garante que o border-radius funcione */</span>
+    background: <span class="vc">#427AB5</span>;
+    <span class="tb">/* adicione: transition: transform 0.3s ease */</span>
+  }
+  .galeria .card:hover {
+    <span class="tb">/* adicione: transform: translateY(-6px) */</span>
+  }
+
+  .nome-quarto {
+    text-align: <span class="vc">center</span>;
+    padding: <span class="vc">10px</span>;
+    font-weight: <span class="vc">700</span>;
+    font-size: <span class="vc">14px</span>;
+    color: <span class="vc">#406AAF</span>;
+    background: <span class="vc">#fff</span>;
+  }
+<span class="t">&lt;/style&gt;</span>
+
+<span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"galeria"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card destaque"</span><span class="t">&gt;</span>  <span class="cm">&lt;!-- ocupa 3 colunas --&gt;</span>
+    <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/900x300/427AB5/F7DD7D?text=Suíte+Luxo"</span> <span class="at">alt=</span><span class="vl">"Suíte Luxo"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"nome-quarto"</span><span class="t">&gt;</span>Suíte Luxo — Destaque<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/406AAF/FFE8BE?text=Quarto+Casal"</span> <span class="at">alt=</span><span class="vl">"Quarto Casal"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"nome-quarto"</span><span class="t">&gt;</span>Quarto Casal<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/F7DD7D/406AAF?text=Quarto+Mar"</span> <span class="at">alt=</span><span class="vl">"Quarto Mar"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"nome-quarto"</span><span class="t">&gt;</span>Quarto Mar<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/427AB5/fff?text=Suíte+Master"</span> <span class="at">alt=</span><span class="vl">"Suíte Master"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"nome-quarto"</span><span class="t">&gt;</span>Suíte Master<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/FFE8BE/427AB5?text=Chalé+Paraíso"</span> <span class="at">alt=</span><span class="vl">"Chalé Paraíso"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"nome-quarto"</span><span class="t">&gt;</span>Chalé Paraíso<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+<span class="t">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ O que você precisa completar</div>
+        <ul>
+          <li>Em <code>.galeria</code>: <code>display: grid</code>, <code>grid-template-columns: 1fr 1fr 1fr</code>, <code>gap: 16px</code></li>
+          <li>Em <code>.galeria .destaque</code>: <code>grid-column: span 3</code></li>
+          <li>Em <code>.galeria img</code>: <code>object-fit: cover</code>, <code>border-radius: 0</code>, <code>display: block</code></li>
+          <li>Em <code>.card</code>: <code>transition: transform 0.3s ease</code></li>
+          <li>Em <code>.card:hover</code>: <code>transform: translateY(-6px)</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="bloco">
+      <div class="bloco-titulo gabarito">Gabarito</div>
+      <details>
+        <summary>👁️ Ver gabarito comentado</summary>
+        <pre><span class="kw">.galeria</span> {
+  display: <span class="vc">grid</span>;
+  grid-template-columns: <span class="vc">1fr 1fr 1fr</span>;  <span class="cm">/* 3 colunas iguais */</span>
+  gap: <span class="vc">16px</span>;                           <span class="cm">/* espaço entre as células */</span>
+}
+
+<span class="kw">.galeria .destaque</span> {
+  grid-column: <span class="vc">span 3</span>;               <span class="cm">/* ocupa as 3 colunas */</span>
+}
+
+<span class="kw">.galeria img</span> {
+  width: <span class="vc">100%</span>;
+  height: <span class="vc">200px</span>;
+  object-fit: <span class="vc">cover</span>;                  <span class="cm">/* preenche e corta proporcionalmente */</span>
+  display: <span class="vc">block</span>;                     <span class="cm">/* remove espaço branco embaixo */</span>
+}
+
+<span class="kw">.galeria .card</span> {
+  border-radius: <span class="vc">12px</span>;
+  overflow: <span class="vc">hidden</span>;
+  transition: <span class="vc">transform 0.3s ease</span>;
+}
+
+<span class="kw">.galeria .card:hover</span> {
+  transform: <span class="vc">translateY(-6px)</span>;         <span class="cm">/* sobe 6px no hover */</span>
+}</pre>
+      </details>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EXERCÍCIO 3 — ESTILIZAÇÃO DE IMAGENS
+══════════════════════════════════════ -->
+<div class="exercicio" id="ex3">
+  <div class="ex-header">
+    <div class="ex-num">3</div>
+    <div>
+      <h2>Estilização de Imagens com CSS</h2>
+      <p>object-fit, border-radius, box-shadow e hover com zoom</p>
+    </div>
+  </div>
+  <div class="ex-body">
+
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">
+        Aplicar diferentes estilos de imagem: <strong>foto de perfil circular</strong>, <strong>card com sombra</strong>, <strong>imagem com borda colorida</strong> e <strong>efeito de zoom no hover</strong>.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo dica">Dica Principal</div>
+      <div class="texto-bloco dica-box">
+        Para imagem <strong>circular</strong>: <code>border-radius: 50%</code> + mesma <code>width</code> e <code>height</code> + <code>object-fit: cover</code>. Para <strong>zoom no hover</strong>: <code>transform: scale(1.08)</code> com <code>transition</code> e <code>overflow: hidden</code> no container pai.
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base</div>
+      <div class="code-wrap">
+        <div class="code-label">
+          <span>exercicio-03.html</span>
+          <button class="btn-copiar" onclick="copiar(this,'code-ex3')">copiar</button>
+        </div>
+        <pre id="code-ex3"><span class="t">&lt;style&gt;</span>
+  body { background: <span class="vc">#FFE8BE</span>; display: flex; gap: 30px; padding: 40px; flex-wrap: wrap; align-items: flex-start; }
+
+  <span class="cm">/* ── ESTILO 1: Foto de perfil circular ── */</span>
+  <span class="kw">.foto-perfil</span> {
+    width: <span class="vc">120px</span>;
+    height: <span class="vc">120px</span>;
+    object-fit: <span class="vc">cover</span>;
+    <span class="tb">/* ✏️ adicione: border-radius: 50% */</span>
+    <span class="tb">/* ✏️ adicione: border: 4px solid #427AB5 */</span>
+    <span class="tb">/* ✏️ adicione: display: block */</span>
+  }
+
+  <span class="cm">/* ── ESTILO 2: Card com sombra ── */</span>
+  <span class="kw">.card-foto</span> {
+    width: <span class="vc">200px</span>;
+    border-radius: <span class="vc">14px</span>;
+    overflow: <span class="vc">hidden</span>;
+    <span class="tb">/* ✏️ adicione: box-shadow: 0 8px 24px rgba(0,0,0,0.15) */</span>
+  }
+  <span class="kw">.card-foto img</span> {
+    width: <span class="vc">100%</span>;
+    height: <span class="vc">160px</span>;
+    object-fit: <span class="vc">cover</span>;
+    display: <span class="vc">block</span>;
+    <span class="tb">/* ✏️ adicione: transition: transform 0.4s ease */</span>
+  }
+  <span class="kw">.card-foto:hover img</span> {
+    <span class="tb">/* ✏️ adicione: transform: scale(1.08) — zoom suave */</span>
+  }
+  <span class="kw">.card-foto p</span> {
+    background: <span class="vc">#fff</span>;
+    padding: <span class="vc">10px</span>;
+    text-align: <span class="vc">center</span>;
+    font-weight: <span class="vc">700</span>;
+    font-size: <span class="vc">13px</span>;
+    color: <span class="vc">#406AAF</span>;
+  }
+
+  <span class="cm">/* ── ESTILO 3: Imagem com borda decorativa ── */</span>
+  <span class="kw">.foto-borda</span> {
+    width: <span class="vc">160px</span>;
+    height: <span class="vc">160px</span>;
+    object-fit: <span class="vc">cover</span>;
+    display: <span class="vc">block</span>;
+    <span class="tb">/* ✏️ adicione: border-radius: 20px */</span>
+    <span class="tb">/* ✏️ adicione: border: 5px solid #F7DD7D */</span>
+    <span class="tb">/* ✏️ adicione: outline: 3px solid #427AB5 */</span>
+  }
+
+  <span class="cm">/* ── ESTILO 4: Imagem com overlay escuro no hover ── */</span>
+  <span class="kw">.foto-overlay-wrap</span> {
+    position: <span class="vc">relative</span>;
+    width: <span class="vc">200px</span>;
+    height: <span class="vc">160px</span>;
+    border-radius: <span class="vc">12px</span>;
+    overflow: <span class="vc">hidden</span>;
+    cursor: <span class="vc">pointer</span>;
+  }
+  <span class="kw">.foto-overlay-wrap img</span> {
+    width: <span class="vc">100%</span>;
+    height: <span class="vc">100%</span>;
+    object-fit: <span class="vc">cover</span>;
+    display: <span class="vc">block</span>;
+    transition: <span class="vc">opacity 0.3s ease</span>;
+  }
+  <span class="kw">.foto-overlay-wrap:hover img</span> {
+    opacity: <span class="vc">0.5</span>;                <span class="cm">/* escurece a imagem */</span>
+  }
+  <span class="kw">.foto-overlay-wrap .texto-hover</span> {
+    position: <span class="vc">absolute</span>;
+    top: <span class="vc">50%</span>;
+    left: <span class="vc">50%</span>;
+    transform: <span class="vc">translate(-50%, -50%)</span>;
+    color: <span class="vc">#fff</span>;
+    font-weight: <span class="vc">700</span>;
+    font-size: <span class="vc">14px</span>;
+    opacity: <span class="vc">0</span>;
+    transition: <span class="vc">opacity 0.3s ease</span>;
+  }
+  <span class="kw">.foto-overlay-wrap:hover .texto-hover</span> {
+    opacity: <span class="vc">1</span>;                  <span class="cm">/* texto aparece no hover */</span>
+  }
+<span class="t">&lt;/style&gt;</span>
+
+<span class="cm">&lt;!-- ESTILO 1: Circular --&gt;</span>
+<span class="t">&lt;img</span> <span class="at">class=</span><span class="vl">"foto-perfil"</span>
+  <span class="at">src=</span><span class="vl">"https://placehold.co/120x120/427AB5/F7DD7D?text=HP"</span>
+  <span class="at">alt=</span><span class="vl">"Foto de perfil"</span><span class="t">&gt;</span>
+
+<span class="cm">&lt;!-- ESTILO 2: Card com zoom --&gt;</span>
+<span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-foto"</span><span class="t">&gt;</span>
+  <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/200x160/406AAF/FFE8BE?text=Piscina"</span> <span class="at">alt=</span><span class="vl">"Piscina"</span><span class="t">&gt;</span>
+  <span class="t">&lt;p&gt;</span>Piscina<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- ESTILO 3: Borda dupla --&gt;</span>
+<span class="t">&lt;img</span> <span class="at">class=</span><span class="vl">"foto-borda"</span>
+  <span class="at">src=</span><span class="vl">"https://placehold.co/160x160/F7DD7D/406AAF?text=Jardim"</span>
+  <span class="at">alt=</span><span class="vl">"Jardim"</span><span class="t">&gt;</span>
+
+<span class="cm">&lt;!-- ESTILO 4: Overlay no hover --&gt;</span>
+<span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"foto-overlay-wrap"</span><span class="t">&gt;</span>
+  <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/200x160/427AB5/fff?text=Restaurante"</span> <span class="at">alt=</span><span class="vl">"Restaurante"</span><span class="t">&gt;</span>
+  <span class="t">&lt;span</span> <span class="at">class=</span><span class="vl">"texto-hover"</span><span class="t">&gt;</span>Ver mais →<span class="t">&lt;/span&gt;</span>
+<span class="t">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Complete os 3 estilos marcados</div>
+        <ul>
+          <li><code>.foto-perfil</code>: adicione <code>border-radius: 50%</code>, <code>border: 4px solid #427AB5</code> e <code>display: block</code></li>
+          <li><code>.card-foto img</code>: adicione <code>transition: transform 0.4s ease</code></li>
+          <li><code>.card-foto:hover img</code>: adicione <code>transform: scale(1.08)</code></li>
+          <li><code>.foto-borda</code>: adicione <code>border-radius: 20px</code>, <code>border: 5px solid #F7DD7D</code> e <code>outline: 3px solid #427AB5</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+    <div class="bloco">
+      <div class="bloco-titulo gabarito">Gabarito</div>
+      <details>
+        <summary>👁️ Ver gabarito comentado</summary>
+        <pre><span class="kw">.foto-perfil</span> {
+  width: <span class="vc">120px</span>;
+  height: <span class="vc">120px</span>;
+  object-fit: <span class="vc">cover</span>;
+  border-radius: <span class="vc">50%</span>;              <span class="cm">/* torna circular */</span>
+  border: <span class="vc">4px solid #427AB5</span>;       <span class="cm">/* borda azul */</span>
+  display: <span class="vc">block</span>;                   <span class="cm">/* remove espaço branco */</span>
+}
+
+<span class="kw">.card-foto img</span> {
+  transition: <span class="vc">transform 0.4s ease</span>; <span class="cm">/* suaviza o zoom */</span>
+}
+<span class="kw">.card-foto:hover img</span> {
+  transform: <span class="vc">scale(1.08)</span>;          <span class="cm">/* zoom de 8% — sutil e elegante */</span>
+}
+
+<span class="kw">.foto-borda</span> {
+  border-radius: <span class="vc">20px</span>;             <span class="cm">/* cantos arredondados */</span>
+  border: <span class="vc">5px solid #F7DD7D</span>;       <span class="cm">/* borda dourada interna */</span>
+  outline: <span class="vc">3px solid #427AB5</span>;      <span class="cm">/* contorno azul externo */</span>
+}</pre>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EXERCÍCIO 4 — FORMULÁRIO
+══════════════════════════════════════ -->
+<div class="exercicio" id="ex4">
+  <div class="ex-header">
+    <div class="ex-num">4</div>
+    <div>
+      <h2>Formulário Estilizado com Flex</h2>
+      <p>Inputs, select, textarea, validação visual e foco</p>
+    </div>
+  </div>
+  <div class="ex-body">
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">Criar o formulário de <strong>Hóspedes</strong> do Hotel Paraíso com <strong>duas colunas</strong> usando flex, inputs estilizados, efeito de foco com <code>box-shadow</code> e botão com hover.</div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo dica">Dica Principal</div>
+      <div class="texto-bloco dica-box">
+        Use <code>display: flex</code> + <code>gap</code> no container das colunas. Para o foco: <code>input:focus { border-color: #427AB5; box-shadow: 0 0 0 3px rgba(66,122,181,0.2); outline: none; }</code>. O <code>outline: none</code> remove a borda padrão do navegador.
+      </div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base</div>
+      <div class="code-wrap">
+        <div class="code-label">
+          <span>exercicio-04.html</span>
+          <button class="btn-copiar" onclick="copiar(this,'code-ex4')">copiar</button>
+        </div>
+        <pre id="code-ex4"><span class="t">&lt;style&gt;</span>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: <span class="vc">#FFE8BE</span>; display: flex; justify-content: center; padding: 40px 20px; font-family: 'Segoe UI', sans-serif; }
+
+  .formulario-box {
+    background: <span class="vc">#fff</span>;
+    border-radius: <span class="vc">16px</span>;
+    padding: <span class="vc">36px</span>;
+    width: <span class="vc">100%</span>;
+    max-width: <span class="vc">760px</span>;
+    box-shadow: <span class="vc">0 4px 20px rgba(0,0,0,0.08)</span>;
+  }
+
+  .formulario-box h2 {
+    color: <span class="vc">#406AAF</span>;
+    margin-bottom: <span class="vc">24px</span>;
+    font-size: <span class="vc">20px</span>;
+    border-bottom: <span class="vc">3px solid #F7DD7D</span>;
+    padding-bottom: <span class="vc">10px</span>;
+  }
+
+  <span class="cm">/* ✏️ TAREFA 1: duas colunas lado a lado */</span>
+  .colunas {
+    <span class="tb">/* adicione: display: flex e gap: 20px */</span>
+  }
+
+  .coluna { flex: <span class="vc">1</span>; }
+
+  label {
+    display: <span class="vc">block</span>;
+    font-size: <span class="vc">13px</span>;
+    font-weight: <span class="vc">600</span>;
+    color: <span class="vc">#406AAF</span>;
+    margin-bottom: <span class="vc">5px</span>;
+    margin-top: <span class="vc">14px</span>;
+  }
+
+  <span class="cm">/* ✏️ TAREFA 2: estilize inputs e select */</span>
+  input[type="text"], input[type="email"],
+  input[type="tel"],  input[type="date"],
+  select, textarea {
+    width: <span class="vc">100%</span>;
+    padding: <span class="vc">10px 14px</span>;
+    font-size: <span class="vc">14px</span>;
+    font-family: <span class="vc">inherit</span>;
+    background: <span class="vc">#f8f9fc</span>;
+    color: <span class="vc">#1e2530</span>;
+    <span class="tb">/* ✏️ adicione: border: 1.5px solid #dde3ef */</span>
+    <span class="tb">/* ✏️ adicione: border-radius: 10px */</span>
+    <span class="tb">/* ✏️ adicione: transition: border 0.2s ease, box-shadow 0.2s ease */</span>
+  }
+
+  <span class="cm">/* ✏️ TAREFA 3: efeito foco */</span>
+  input:focus, select:focus, textarea:focus {
+    <span class="tb">/* ✏️ adicione: border-color: #427AB5 */</span>
+    <span class="tb">/* ✏️ adicione: box-shadow: 0 0 0 3px rgba(66,122,181,0.2) */</span>
+    <span class="tb">/* ✏️ adicione: outline: none */</span>
+    background: <span class="vc">#fff</span>;
+  }
+
+  textarea { resize: <span class="vc">vertical</span>; min-height: <span class="vc">80px</span>; }
+
+  <span class="cm">/* ✏️ TAREFA 4: estilize o botão */</span>
+  .btn-salvar {
+    width: <span class="vc">100%</span>;
+    margin-top: <span class="vc">24px</span>;
+    padding: <span class="vc">14px</span>;
+    background: <span class="vc">#427AB5</span>;
+    color: <span class="vc">#fff</span>;
+    border: <span class="vc">none</span>;
+    font-size: <span class="vc">15px</span>;
+    font-weight: <span class="vc">700</span>;
+    cursor: <span class="vc">pointer</span>;
+    <span class="tb">/* ✏️ adicione: border-radius: 10px */</span>
+    <span class="tb">/* ✏️ adicione: transition: background 0.2s ease, transform 0.2s */</span>
+  }
+  .btn-salvar:hover {
+    <span class="tb">/* ✏️ mude o background para #406AAF e adicione transform: translateY(-2px) */</span>
+  }
+<span class="t">&lt;/style&gt;</span>
+
+<span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"formulario-box"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h2&gt;</span>Cadastro de Hóspede<span class="t">&lt;/h2&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"colunas"</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"coluna"</span><span class="t">&gt;</span>
+      <span class="t">&lt;label&gt;</span>Nome Completo<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;input</span> <span class="at">type=</span><span class="vl">"text"</span> <span class="at">placeholder=</span><span class="vl">"Digite seu nome"</span><span class="t">&gt;</span>
+
+      <span class="t">&lt;label&gt;</span>CPF<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;input</span> <span class="at">type=</span><span class="vl">"text"</span> <span class="at">placeholder=</span><span class="vl">"000.000.000-00"</span> <span class="at">maxlength=</span><span class="vl">"14"</span><span class="t">&gt;</span>
+
+      <span class="t">&lt;label&gt;</span>E-mail<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;input</span> <span class="at">type=</span><span class="vl">"email"</span> <span class="at">placeholder=</span><span class="vl">"seu@email.com"</span><span class="t">&gt;</span>
+
+      <span class="t">&lt;label&gt;</span>Telefone<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;input</span> <span class="at">type=</span><span class="vl">"tel"</span> <span class="at">placeholder=</span><span class="vl">"(00) 00000-0000"</span><span class="t">&gt;</span>
+    <span class="t">&lt;/div&gt;</span>
+
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"coluna"</span><span class="t">&gt;</span>
+      <span class="t">&lt;label&gt;</span>Data de Nascimento<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;input</span> <span class="at">type=</span><span class="vl">"date"</span><span class="t">&gt;</span>
+
+      <span class="t">&lt;label&gt;</span>Estado<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;select&gt;</span>
+        <span class="t">&lt;option</span> <span class="at">value=</span><span class="vl">""</span><span class="t">&gt;</span>Selecione...<span class="t">&lt;/option&gt;</span>
+        <span class="t">&lt;option&gt;</span>RJ<span class="t">&lt;/option&gt;&lt;option&gt;</span>SP<span class="t">&lt;/option&gt;&lt;option&gt;</span>MG<span class="t">&lt;/option&gt;</span>
+      <span class="t">&lt;/select&gt;</span>
+
+      <span class="t">&lt;label&gt;</span>Observações<span class="t">&lt;/label&gt;</span>
+      <span class="t">&lt;textarea</span> <span class="at">placeholder=</span><span class="vl">"Necessidades especiais..."</span><span class="t">&gt;&lt;/textarea&gt;</span>
+    <span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;button</span> <span class="at">class=</span><span class="vl">"btn-salvar"</span><span class="t">&gt;</span>💾 Salvar Cadastro<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Complete as 4 tarefas</div>
+        <ul>
+          <li><code>.colunas</code>: <code>display: flex</code> e <code>gap: 20px</code></li>
+          <li>Inputs: <code>border: 1.5px solid #dde3ef</code>, <code>border-radius: 10px</code>, <code>transition</code></li>
+          <li>Focus: <code>border-color: #427AB5</code>, <code>box-shadow</code>, <code>outline: none</code></li>
+          <li>Botão: <code>border-radius: 10px</code>, <code>transition</code> e hover com cor e <code>translateY</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="bloco">
+      <div class="bloco-titulo gabarito">Gabarito</div>
+      <details>
+        <summary>👁️ Ver gabarito</summary>
+        <pre><span class="kw">.colunas</span> { display: <span class="vc">flex</span>; gap: <span class="vc">20px</span>; }
+
+input[type="text"], input[type="email"],
+input[type="tel"], input[type="date"],
+select, textarea {
+  border: <span class="vc">1.5px solid #dde3ef</span>;
+  border-radius: <span class="vc">10px</span>;
+  transition: <span class="vc">border 0.2s ease, box-shadow 0.2s ease</span>;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: <span class="vc">#427AB5</span>;
+  box-shadow: <span class="vc">0 0 0 3px rgba(66,122,181,0.2)</span>;
+  outline: <span class="vc">none</span>;
+}
+
+<span class="kw">.btn-salvar</span> {
+  border-radius: <span class="vc">10px</span>;
+  transition: <span class="vc">background 0.2s ease, transform 0.2s</span>;
+}
+<span class="kw">.btn-salvar:hover</span> {
+  background: <span class="vc">#406AAF</span>;
+  transform: <span class="vc">translateY(-2px)</span>;
+}</pre>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- EXERCÍCIOS 5, 6, 7, 8 — estrutura resumida com código completo -->
+
+<div class="exercicio" id="ex5">
+  <div class="ex-header">
+    <div class="ex-num">5</div>
+    <div>
+      <h2>Menu Horizontal com Hover Animado</h2>
+      <p>ul > li > a com transição suave e indicador de página ativa</p>
+    </div>
+  </div>
+  <div class="ex-body">
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">Criar um menu com <strong>linha animada embaixo</strong> no hover usando <code>::after</code> e <code>transition</code> — técnica profissional muito usada em sites reais.</div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base — Este já está quase completo. Analise e rode!</div>
+      <div class="code-wrap">
+        <div class="code-label"><span>exercicio-05.html</span><button class="btn-copiar" onclick="copiar(this,'code-ex5')">copiar</button></div>
+        <pre id="code-ex5"><span class="t">&lt;style&gt;</span>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: <span class="vc">#f0f4f9</span>; padding: <span class="vc">40px</span>; font-family: 'Segoe UI', sans-serif; }
+
+  nav { background: <span class="vc">#427AB5</span>; border-radius: <span class="vc">12px</span>; padding: <span class="vc">0 24px</span>; }
+
+  nav ul { list-style: <span class="vc">none</span>; display: <span class="vc">flex</span>; }
+
+  nav a {
+    display: <span class="vc">block</span>;
+    padding: <span class="vc">18px 20px</span>;
+    color: <span class="vc">#fff</span>;
+    text-decoration: <span class="vc">none</span>;
+    font-weight: <span class="vc">600</span>;
+    font-size: <span class="vc">14px</span>;
+    position: <span class="vc">relative</span>;     <span class="cm">/* necessário para o ::after funcionar */</span>
+    transition: <span class="vc">color 0.3s ease</span>;
+  }
+
+  <span class="cm">/* Linha embaixo — começa com largura 0 */</span>
+  nav a::after {
+    content: <span class="vc">''</span>;
+    position: <span class="vc">absolute</span>;
+    bottom: <span class="vc">0</span>;
+    left: <span class="vc">0</span>;
+    width: <span class="vc">0</span>;              <span class="cm">/* começa invisível */</span>
+    height: <span class="vc">3px</span>;
+    background: <span class="vc">#F7DD7D</span>;
+    transition: <span class="vc">width 0.3s ease</span>;
+  }
+
+  <span class="cm">/* No hover: linha cresce até 100% */</span>
+  nav a:hover::after,
+  nav a.ativo::after {
+    width: <span class="vc">100%</span>;
+  }
+
+  nav a:hover { color: <span class="vc">#F7DD7D</span>; }
+  nav a.ativo { color: <span class="vc">#F7DD7D</span>; }
+
+  <span class="cm">/* ✏️ DESAFIO: adicione um segundo menu com estilo diferente abaixo */</span>
+  <span class="cm">/* Tente criar um menu com fundo #406AAF no hover e border-radius nos links */</span>
+<span class="t">&lt;/style&gt;</span>
+
+<span class="t">&lt;nav&gt;</span>
+  <span class="t">&lt;ul&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span> <span class="at">class=</span><span class="vl">"ativo"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Quartos<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Hóspedes<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Localização<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Reservas<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="t">&lt;/ul&gt;</span>
+<span class="t">&lt;/nav&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Desafio</div>
+        <ul>
+          <li>Rode o código e observe o efeito da linha animada</li>
+          <li>Crie um segundo <code>&lt;nav&gt;</code> abaixo com estilo diferente: hover com fundo <code>#406AAF</code> e <code>border-radius: 6px</code> nos links</li>
+          <li>Adicione um terceiro item de menu: <code>Galeria</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercicio" id="ex6">
+  <div class="ex-header">
+    <div class="ex-num">6</div>
+    <div>
+      <h2>Hero Banner — Seção de Destaque</h2>
+      <p>Centralização total com flex, gradiente e botão animado</p>
+    </div>
+  </div>
+  <div class="ex-body">
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">Criar a <strong>faixa de boas-vindas</strong> do Hotel Paraíso com título, slogan, botão e fundo em <code>linear-gradient</code>. Tudo centralizado com <code>flex-direction: column</code>.</div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base</div>
+      <div class="code-wrap">
+        <div class="code-label"><span>exercicio-06.html</span><button class="btn-copiar" onclick="copiar(this,'code-ex6')">copiar</button></div>
+        <pre id="code-ex6"><span class="t">&lt;style&gt;</span>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; }
+
+  .hero {
+    background: linear-gradient(<span class="vc">135deg, #427AB5 0%, #406AAF 60%, #2c4a8a 100%</span>);
+    color: <span class="vc">#fff</span>;
+    min-height: <span class="vc">60vh</span>;
+    display: <span class="vc">flex</span>;
+    flex-direction: <span class="vc">column</span>;
+    align-items: <span class="vc">center</span>;
+    justify-content: <span class="vc">center</span>;
+    text-align: <span class="vc">center</span>;
+    padding: <span class="vc">60px 20px</span>;
+  }
+
+  .hero h1 {
+    font-size: <span class="vc">3rem</span>;
+    font-weight: <span class="vc">700</span>;
+    margin-bottom: <span class="vc">16px</span>;
+    <span class="tb">/* ✏️ adicione: text-shadow: 0 2px 8px rgba(0,0,0,0.2) */</span>
+  }
+
+  .hero h1 span { color: <span class="vc">#F7DD7D</span>; }
+
+  .hero p {
+    font-size: <span class="vc">1.2rem</span>;
+    opacity: <span class="vc">0.9</span>;
+    max-width: <span class="vc">500px</span>;
+    margin-bottom: <span class="vc">36px</span>;
+  }
+
+  .btn-hero {
+    background: <span class="vc">#F7DD7D</span>;
+    color: <span class="vc">#406AAF</span>;
+    padding: <span class="vc">16px 40px</span>;
+    border: <span class="vc">none</span>;
+    border-radius: <span class="vc">30px</span>;
+    font-size: <span class="vc">16px</span>;
+    font-weight: <span class="vc">700</span>;
+    cursor: <span class="vc">pointer</span>;
+    transition: <span class="vc">transform 0.2s ease, box-shadow 0.2s ease</span>;
+  }
+
+  .btn-hero:hover {
+    transform: <span class="vc">translateY(-4px)</span>;
+    box-shadow: <span class="vc">0 12px 30px rgba(0,0,0,0.2)</span>;
+  }
+
+  <span class="cm">/* ✏️ DESAFIO 1: Crie uma seção .cards abaixo do hero */</span>
+  <span class="cm">/* ✏️ DESAFIO 2: Adicione uma imagem de fundo com background-image + overlay */</span>
+<span class="t">&lt;/style&gt;</span>
+
+<span class="t">&lt;section</span> <span class="at">class=</span><span class="vl">"hero"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Bem-vindo ao Hotel <span class="t">&lt;span&gt;</span>Paraíso<span class="t">&lt;/span&gt;&lt;/h1&gt;</span>
+  <span class="t">&lt;p&gt;</span>Conforto, tranquilidade e uma experiência inesquecível em Búzios – RJ<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;button</span> <span class="at">class=</span><span class="vl">"btn-hero"</span><span class="t">&gt;</span>Faça Sua Reserva<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/section&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Desafios</div>
+        <ul>
+          <li>Adicione <code>text-shadow: 0 2px 8px rgba(0,0,0,0.2)</code> no <code>h1</code></li>
+          <li>Mude o gradiente — experimente ângulos diferentes: <code>90deg</code>, <code>180deg</code>, <code>to bottom right</code></li>
+          <li>Adicione um segundo botão com estilo diferente: borda branca, fundo transparente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercicio" id="ex7">
+  <div class="ex-header">
+    <div class="ex-num">7</div>
+    <div>
+      <h2>Cards Responsivos — auto-fit</h2>
+      <p>Grid que se adapta a qualquer tamanho de tela sozinho</p>
+    </div>
+  </div>
+  <div class="ex-body">
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">Criar 4 <strong>cards de serviços</strong> que se reorganizam automaticamente conforme o tamanho da tela, sem nenhuma media query, usando <code>repeat(auto-fit, minmax(200px, 1fr))</code>.</div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo dica">Dica Principal</div>
+      <div class="texto-bloco dica-box">
+        <code>auto-fit</code> preenche as colunas disponíveis. <code>minmax(200px, 1fr)</code> significa: "cada coluna tem no mínimo 200px, no máximo ocupa 1 fração do espaço". Resultado: em tela grande aparecem 4 colunas; em tela pequena, 1 coluna — automaticamente!
+      </div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Código Base</div>
+      <div class="code-wrap">
+        <div class="code-label"><span>exercicio-07.html</span><button class="btn-copiar" onclick="copiar(this,'code-ex7')">copiar</button></div>
+        <pre id="code-ex7"><span class="t">&lt;style&gt;</span>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: <span class="vc">#FFE8BE</span>; padding: <span class="vc">40px 24px</span>; font-family: 'Segoe UI', sans-serif; }
+
+  h2 { color: <span class="vc">#406AAF</span>; text-align: <span class="vc">center</span>; margin-bottom: <span class="vc">30px</span>; font-size: <span class="vc">24px</span>; }
+
+  <span class="cm">/* ✏️ TAREFA: Configure o grid responsivo */</span>
+  .cards-grid {
+    display: <span class="vc">grid</span>;
+    <span class="tb">/* ✏️ adicione: grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) */</span>
+    <span class="tb">/* ✏️ adicione: gap: 20px */</span>
+  }
+
+  .card {
+    background: <span class="vc">#fff</span>;
+    border-radius: <span class="vc">14px</span>;
+    padding: <span class="vc">28px 20px</span>;
+    text-align: <span class="vc">center</span>;
+    border-top: <span class="vc">4px solid #427AB5</span>;
+    transition: <span class="vc">transform 0.2s ease, box-shadow 0.2s ease</span>;
+  }
+
+  .card:hover {
+    transform: <span class="vc">translateY(-6px)</span>;
+    box-shadow: <span class="vc">0 12px 28px rgba(66,122,181,0.15)</span>;
+  }
+
+  .card-icone {
+    font-size: <span class="vc">2.5rem</span>;
+    margin-bottom: <span class="vc">14px</span>;
+    display: <span class="vc">block</span>;
+  }
+
+  .card h3 { color: <span class="vc">#406AAF</span>; font-size: <span class="vc">16px</span>; margin-bottom: <span class="vc">10px</span>; }
+  .card p  { color: <span class="vc">#5a6478</span>; font-size: <span class="vc">13px</span>; line-height: <span class="vc">1.6</span>; }
+
+  <span class="cm">/* Cores diferentes no topo de cada card */</span>
+  .card:nth-child(2) { border-top-color: <span class="vc">#F7DD7D</span>; }
+  .card:nth-child(3) { border-top-color: <span class="vc">#2a9d5c</span>; }
+  .card:nth-child(4) { border-top-color: <span class="vc">#e07b2a</span>; }
+<span class="t">&lt;/style&gt;</span>
+
+<span class="t">&lt;h2&gt;</span>Nossos Serviços<span class="t">&lt;/h2&gt;</span>
+
+<span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"cards-grid"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;span</span> <span class="at">class=</span><span class="vl">"card-icone"</span><span class="t">&gt;</span>🛏️<span class="t">&lt;/span&gt;</span>
+    <span class="t">&lt;h3&gt;</span>Acomodações Premium<span class="t">&lt;/h3&gt;</span>
+    <span class="t">&lt;p&gt;</span>10 tipos de quartos e suítes com todo o conforto para sua estadia.<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;span</span> <span class="at">class=</span><span class="vl">"card-icone"</span><span class="t">&gt;</span>🍽️<span class="t">&lt;/span&gt;</span>
+    <span class="t">&lt;h3&gt;</span>Gastronomia<span class="t">&lt;/h3&gt;</span>
+    <span class="t">&lt;p&gt;</span>Restaurante com culinária regional e internacional de alto nível.<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;span</span> <span class="at">class=</span><span class="vl">"card-icone"</span><span class="t">&gt;</span>🏊<span class="t">&lt;/span&gt;</span>
+    <span class="t">&lt;h3&gt;</span>Piscina & Lazer<span class="t">&lt;/h3&gt;</span>
+    <span class="t">&lt;p&gt;</span>Piscina, jardins e área de lazer completa para toda a família.<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+  <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;</span>
+    <span class="t">&lt;span</span> <span class="at">class=</span><span class="vl">"card-icone"</span><span class="t">&gt;</span>📍<span class="t">&lt;/span&gt;</span>
+    <span class="t">&lt;h3&gt;</span>Localização<span class="t">&lt;/h3&gt;</span>
+    <span class="t">&lt;p&gt;</span>Em Geribá, Búzios — uma das praias mais belas do Brasil.<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+
+<span class="t">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Complete e experimente</div>
+        <ul>
+          <li>Adicione <code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))</code> e <code>gap: 20px</code></li>
+          <li>Redimensione a janela do navegador e veja os cards se reorganizarem</li>
+          <li>Experimente mudar o <code>minmax(200px, 1fr)</code> para <code>minmax(150px, 1fr)</code> — note a diferença</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="exercicio" id="ex8">
+  <div class="ex-header">
+    <div class="ex-num">8</div>
+    <div>
+      <h2>Página Completa — Tudo Integrado</h2>
+      <p>Header + Hero + Galeria + Cards + Footer em um único arquivo</p>
+    </div>
+  </div>
+  <div class="ex-body">
+    <div class="bloco">
+      <div class="bloco-titulo objetivo">Objetivo</div>
+      <div class="texto-bloco">
+        Montar a <strong>página completa do Hotel Paraíso</strong> integrando os exercícios 1 a 7. O código esqueleto abaixo tem toda a estrutura HTML — você precisa escrever o CSS do zero usando o que aprendeu.
+      </div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo dica">Checklist do que você precisa aplicar</div>
+      <div class="texto-bloco dica-box">
+        <strong>Header:</strong> flex + space-between · <strong>Galeria:</strong> grid 3 colunas + span · <strong>Cards:</strong> auto-fit · <strong>Hero:</strong> flex column + gradiente · <strong>Imagens:</strong> object-fit cover + hover zoom · <strong>Footer:</strong> fundo azul + texto centralizado
+      </div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-titulo codigo">Esqueleto HTML — Escreva o CSS do zero!</div>
+      <div class="code-wrap">
+        <div class="code-label"><span>exercicio-08.html</span><button class="btn-copiar" onclick="copiar(this,'code-ex8')">copiar</button></div>
+        <pre id="code-ex8"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="at">lang=</span><span class="vl">"pt-br"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="at">charset=</span><span class="vl">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>Hotel Paraíso — Página Completa<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;style&gt;</span>
+    <span class="cm">/*
+      ╔══════════════════════════════════════════╗
+      ║  ESCREVA TODO O CSS AQUI DO ZERO!        ║
+      ║  Use os exercícios 1-7 como referência.  ║
+      ╚══════════════════════════════════════════╝
+
+      Paleta:
+        #427AB5  — azul principal
+        #406AAF  — azul escuro
+        #F7DD7D  — dourado
+        #FFE8BE  — creme
+        #ffffff  — branco
+        #1e2530  — texto escuro
+
+      Checklist:
+      [ ] Reset: * { box-sizing, margin, padding }
+      [ ] Body: font-family, background, flex column
+      [ ] nav: flex, space-between, align-items center
+      [ ] .menu ul: flex, list-style none
+      [ ] .menu a: block, padding, cor, hover
+      [ ] .hero: flex column, centralizado, gradiente, min-height
+      [ ] .galeria: grid 3 colunas, gap
+      [ ] .galeria .destaque: grid-column span 3
+      [ ] .galeria img: 100%, height fixo, object-fit cover
+      [ ] .cards-grid: grid auto-fit, gap
+      [ ] .card: branco, border-radius, hover
+      [ ] footer: azul, texto centralizado, padding
+    */</span>
+  <span class="t">&lt;/style&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+
+  <span class="cm">&lt;!-- 1. HEADER + MENU --&gt;</span>
+  <span class="t">&lt;header&gt;</span>
+    <span class="t">&lt;nav&gt;</span>
+      <span class="t">&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span> <span class="at">class=</span><span class="vl">"logo"</span><span class="t">&gt;</span>🏖️ Hotel Paraíso<span class="t">&lt;/a&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"menu"</span><span class="t">&gt;</span>
+        <span class="t">&lt;ul&gt;</span>
+          <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#hero"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+          <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#galeria"</span><span class="t">&gt;</span>Quartos<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+          <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#servicos"</span><span class="t">&gt;</span>Serviços<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+          <span class="t">&lt;li&gt;&lt;a</span> <span class="at">href=</span><span class="vl">"#"</span><span class="t">&gt;</span>Reservas<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="t">&lt;/ul&gt;</span>
+      <span class="t">&lt;/div&gt;</span>
+    <span class="t">&lt;/nav&gt;</span>
+  <span class="t">&lt;/header&gt;</span>
+
+  <span class="cm">&lt;!-- 2. HERO / BANNER --&gt;</span>
+  <span class="t">&lt;section</span> <span class="at">class=</span><span class="vl">"hero"</span> <span class="at">id=</span><span class="vl">"hero"</span><span class="t">&gt;</span>
+    <span class="t">&lt;h1&gt;</span>Bem-vindo ao Hotel <span class="t">&lt;span&gt;</span>Paraíso<span class="t">&lt;/span&gt;&lt;/h1&gt;</span>
+    <span class="t">&lt;p&gt;</span>Conforto, tranquilidade e uma experiência inesquecível em Búzios – RJ<span class="t">&lt;/p&gt;</span>
+    <span class="t">&lt;button&gt;</span>Faça Sua Reserva<span class="t">&lt;/button&gt;</span>
+  <span class="t">&lt;/section&gt;</span>
+
+  <span class="cm">&lt;!-- 3. GALERIA DE QUARTOS --&gt;</span>
+  <span class="t">&lt;main&gt;</span>
+    <span class="t">&lt;h2</span> <span class="at">id=</span><span class="vl">"galeria"</span><span class="t">&gt;</span>Nossos Quartos<span class="t">&lt;/h2&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"galeria"</span><span class="t">&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-img destaque"</span><span class="t">&gt;</span>
+        <span class="t">&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/900x280/427AB5/F7DD7D?text=Suíte+Luxo"</span> <span class="at">alt=</span><span class="vl">"Suíte Luxo"</span><span class="t">&gt;</span>
+        <span class="t">&lt;p&gt;</span>Suíte Luxo<span class="t">&lt;/p&gt;</span>
+      <span class="t">&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-img"</span><span class="t">&gt;&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/406AAF/fff?text=Quarto+Casal"</span> <span class="at">alt=</span><span class="vl">"Casal"</span><span class="t">&gt;&lt;p&gt;</span>Quarto Casal<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-img"</span><span class="t">&gt;&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/F7DD7D/406AAF?text=Quarto+Mar"</span> <span class="at">alt=</span><span class="vl">"Mar"</span><span class="t">&gt;&lt;p&gt;</span>Quarto Mar<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-img"</span><span class="t">&gt;&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/FFE8BE/427AB5?text=Suíte+Master"</span> <span class="at">alt=</span><span class="vl">"Master"</span><span class="t">&gt;&lt;p&gt;</span>Suíte Master<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card-img"</span><span class="t">&gt;&lt;img</span> <span class="at">src=</span><span class="vl">"https://placehold.co/400x200/427AB5/FFE8BE?text=Chalé+Paraíso"</span> <span class="at">alt=</span><span class="vl">"Chalé"</span><span class="t">&gt;&lt;p&gt;</span>Chalé Paraíso<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+    <span class="t">&lt;/div&gt;</span>
+
+    <span class="cm">&lt;!-- 4. CARDS DE SERVIÇOS --&gt;</span>
+    <span class="t">&lt;h2</span> <span class="at">id=</span><span class="vl">"servicos"</span><span class="t">&gt;</span>Nossos Serviços<span class="t">&lt;/h2&gt;</span>
+    <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"cards-grid"</span><span class="t">&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;&lt;span&gt;</span>🛏️<span class="t">&lt;/span&gt;&lt;h3&gt;</span>Acomodações<span class="t">&lt;/h3&gt;&lt;p&gt;</span>10 tipos de quartos e suítes.<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;&lt;span&gt;</span>🍽️<span class="t">&lt;/span&gt;&lt;h3&gt;</span>Gastronomia<span class="t">&lt;/h3&gt;&lt;p&gt;</span>Culinária regional e internacional.<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;&lt;span&gt;</span>🏊<span class="t">&lt;/span&gt;&lt;h3&gt;</span>Piscina<span class="t">&lt;/h3&gt;&lt;p&gt;</span>Área de lazer completa.<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+      <span class="t">&lt;div</span> <span class="at">class=</span><span class="vl">"card"</span><span class="t">&gt;&lt;span&gt;</span>📍<span class="t">&lt;/span&gt;&lt;h3&gt;</span>Localização<span class="t">&lt;/h3&gt;&lt;p&gt;</span>Geribá, Búzios – RJ.<span class="t">&lt;/p&gt;&lt;/div&gt;</span>
+    <span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;/main&gt;</span>
+
+  <span class="cm">&lt;!-- 5. FOOTER --&gt;</span>
+  <span class="t">&lt;footer&gt;</span>
+    <span class="t">&lt;p&gt;</span>&amp;copy; 2026 Hotel Paraíso — Rua Gerbert Périssé, 1341 – Geribá, Búzios – RJ<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/footer&gt;</span>
+
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+      </div>
+      <div class="tarefa">
+        <div class="tarefa-titulo">✏️ Siga o checklist no comentário CSS e monte a página completa</div>
+        <ul>
+          <li>Consulte os exercícios anteriores para cada parte</li>
+          <li>Use <code>placehold.co</code> para imagens temporárias (já estão no código)</li>
+          <li>Ao terminar, substitua pelas imagens reais do seu projeto Hotel Paraíso</li>
+          <li>Não existe gabarito aqui — o resultado final é único para cada aluno!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrapper -->
+
+<footer>
+  📚 Caderno de Exercícios HTML & CSS &nbsp;|&nbsp; Programador Full Stack · Firjan Senai &nbsp;|&nbsp; 2026
+</footer>
+
+<script>
+  function copiar(btn, id) {
+    var pre = document.getElementById(id);
+    var texto = pre.innerText;
+    navigator.clipboard.writeText(texto).then(function() {
+      btn.textContent = '✓ copiado!';
+      setTimeout(function() { btn.textContent = 'copiar'; }, 2000);
+    }).catch(function() {
+      btn.textContent = 'erro';
+      setTimeout(function() { btn.textContent = 'copiar'; }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
